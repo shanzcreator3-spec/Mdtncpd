@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>NCPD SYSTEM</title>
+
+<style>
+
+body{
+font-family:Segoe UI;
+background:#0f172a;
+color:white;
+margin:0;
+}
+
+header{
+background:#020617;
+padding:15px;
+font-size:22px;
+font-weight:bold;
+text-align:center;
+border-bottom:2px solid #3b82f6;
+}
+
+.container{
+display:flex;
+height:93vh;
+}
+
+.sidebar{
+width:230px;
+background:#020617;
+padding:20px;
+border-right:2px solid #1e3a8a;
+}
+
+.sidebar button{
+width:100%;
+padding:10px;
+margin-bottom:10px;
+background:#1e40af;
+border:none;
+color:white;
+cursor:pointer;
+border-radius:5px;
+}
+
+.main{
+flex:1;
+padding:25px;
+overflow:auto;
+}
+
+.card{
+background:#020617;
+padding:15px;
+border-radius:8px;
+margin-bottom:20px;
+}
+
+input,select{
+width:100%;
+padding:10px;
+margin-top:5px;
+margin-bottom:10px;
+border:none;
+border-radius:5px;
+background:#0f172a;
+color:white;
+}
+
+button.action{
+padding:10px 15px;
+background:#2563eb;
+border:none;
+color:white;
+cursor:pointer;
+border-radius:5px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:10px;
+background:#0f172a;
+}
+
+th,td{
+padding:10px;
+border:1px solid #1e3a8a;
+text-align:center;
+}
+
+img{
+max-width:120px;
+border-radius:6px;
+margin-top:10px;
+}
+
+pre{
+background:#020617;
+padding:15px;
+border-radius:6px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+🚓 NCPD MDT TERMINAL
+</header>
+
+<div class="container">
+
+<div class="sidebar">
+
+<h3>MDT MENU</h3>
+
+<button onclick="showPage('citizen')">Citizen Database</button>
+<button onclick="showPage('arrest')">Arrest System</button>
+
+</div>
+
+<div class="main">
+
+<!-- CITIZEN DATABASE -->
+
+<div id="citizenPage">
+
+<div class="card">
+
+<h2>Citizen Database</h2>
+
+<label>Name</label>
+<input type="text" id="citizenName">
+
+<label>Age</label>
+<input type="number" id="citizenAge">
+
+<label>Status</label>
+<select id="citizenStatus">
+<option>Clean</option>
+<option>Wanted</option>
+<option>Arrested</option>
+</select>
+
+<button class="action" onclick="addCitizen()">Add Citizen</button>
+
+</div>
+
+<div class="card">
+
+<h2>Citizen Search</h2>
+
+<input type="text" id="citizenSearch" placeholder="Search citizen name">
+
+<button class="action" onclick="searchCitizen()">Search</button>
+
+<table>
+
+<tr>
+<th>Name</th>
+<th>Age</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+
+<tbody id="citizenTable"></tbody>
+
+</table>
+
+</div>
+
+</div>
+
+<!-- ARREST SYSTEM -->
+
+<div id="arrestPage" style="display:none">
+
+<div class="card">
+
+<h2>Officer Information</h2>
+
+<label>Officer Name</label>
+<input type="text" id="officer">
+
+<label>Badge Number</label>
+<input type="text" id="badge">
+
+</div>
+
+<div class="card">
+
+<h2>Suspect Profile</h2>
+
+<label>Suspect Name</label>
+<input type="text" id="suspect">
+
+<label>Mugshot</label>
+<input type="file" id="photo" onchange="previewPhoto()">
+
+<img id="preview">
+
+</div>
+
+<div class="card">
+
+<h2>Add Charges</h2>
+
+<select id="crime">
+<option value="0,0,">Select Charge</option>
+<option value="5,500,Theft">Theft</option>
+<option value="10,1000,Robbery">Robbery</option>
+<option value="15,1500,Assault">Assault</option>
+<option value="25,2500,Murder">Murder</option>
+<option value="10,1000,Robbery">Robbery</option>
+<option value="15,1500,Assault">Assault</option>
+<option value="25,2500,Murder">Murder</option>
+<option value="5,500,Theft">Theft</option>
+<option value="10,1000,Robbery">Robbery</option>
+<option value="15,1500,Assault">Assault</option>
+<option value="25,2500,Murder">Murder</option>
+<option value="10,1000,Robbery">Robbery</option>
+<option value="15,1500,Assault">Assault</option>
+<option value="25,2500,Murder">Murder</option>
+<option value="5,500,Theft">Theft</option>
+<option value="10,1000,Robbery">Robbery</option>
+<option value="15,1500,Assault">Assault</option>
+<option value="25,2500,Murder">Murder</option>
+<option value="10,1000,Robbery">Robbery</option>
+<option value="15,1500,Assault">Assault</option>
+<option value="25,2500,Murder">Murder</option>
+<option value="5,500,Theft">Theft</option>
+<option value="10,1000,Robbery">Robbery</option>
+<option value="15,1500,Assault">Assault</option>
+<option value="25,2500,Murder">Murder</option>
+<option value="10,1000,Robbery">Robbery</option>
+<option value="15,1500,Assault">Assault</option>
+<option value="25,2500,Murder">Murder</option>
+<option value="5,500,Theft">Theft</option>
+<option value="10,1000,Robbery">Robbery</option>
+<option value="15,1500,Assault">Assault</option>
+<option value="25,2500,Murder">Murder</option>
+<option value="10,1000,Robbery">Robbery</option>
+<option value="15,1500,Assault">Assault</option>
+<option value="25,2500,Murder">Murder</option>
+<option value="5,500,Theft">Theft</option>
+<option value="10,1000,Robbery">Robbery</option>
+<option value="15,1500,Assault">Assault</option>
+<option value="25,2500,Murder">Murder</option>
+<option value="10,1000,Robbery">Robbery</option>
+<option value="15,1500,Assault">Assault</option>
+<option value="25,2500,Murder">Murder</option>
+<option value="5,500,Theft">Theft</option>
+<option value="10,1000,Robbery">Robbery</option>
+<option value="15,1500,Assault">Assault</option>
+<option value="25,2500,Murder">Murder</option>
+<option value="10,1000,Robbery">Robbery</option>
+<option value="15,1500,Assault">Assault</option>
+<option value="25,2500,Murder">Murder</option>
+<option value="5,500,Theft">Theft</option>
+<option value="10,1000,Robbery">Robbery</option>
+<option value="15,1500,Assault">Assault</option>
+<option value="25,2500,Murder">Murder</option>
+<option value="10,1000,Robbery">Robbery</option>
+<option value="15,1500,Assault">Assault</option>
+<option value="25,2500,Murder">Murder</option>
+<option value="5,500,Theft">Theft</option>
+<option value="10,1000,Robbery">Robbery</option>
+<option value="15,1500,Assault">Assault</option>
+<option value="25,2500,Murder">Murder</option>
+<option value="10,1000,Robbery">Robbery</option>
+<option value="15,1500,Assault">Assault</option>
+<option value="25,2500,Murder">Murder</option>
+<option value="5,500,Theft">Theft</option>
+<option value="10,1000,Robbery">Robbery</option>
+<option value="15,1500,Assault">Assault</option>
+<option value="25,2500,Murder">Murder</option>
+<option value="10,1000,Robbery">Robbery</option>
+<option value="15,1500,Assault">Assault</option>
+<option value="25,2500,Murder">Murder</option>
+<option value="5,500,Theft">Theft</option>
+<option value="10,1000,Robbery">Robbery</option>
+<option value="15,1500,Assault">Assault</option>
+<option value="25,2500,Murder">Murder</option>
+<option value="10,1000,Robbery">Robbery</option>
+<option value="15,1500,Assault">Assault</option>
+</select>
+
+<button class="action" onclick="addCrime()">Add Charge</button>
+
+<table id="crimeTable">
+<tr>
+<th>Charge</th>
+<th>Jail</th>
+<th>Fine</th>
+<th>Action</th>
+</tr>
+</table>
+
+</div>
+
+<div class="card">
+
+<h2>Sentence Summary</h2>
+
+<p>Total Jail Time: <span id="jail">0</span> Months</p>
+<p>Total Fine: $<span id="fine">0</span></p>
+
+<button class="action" onclick="generateReport()">Generate Arrest Report</button>
+
+<pre id="report"></pre>
+
+</div>
+
+<div class="card">
+
+<h2>Arrest Records</h2>
+
+<table>
+<tr>
+<th>Suspect</th>
+<th>Officer</th>
+<th>Jail</th>
+<th>Fine</th>
+<th>Action</th>
+</tr>
+<tbody id="arrestTable"></tbody>
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+/* PAGE SWITCH */
+function showPage(page){
+document.getElementById("citizenPage").style.display =
+page==="citizen" ? "block" : "none"
+document.getElementById("arrestPage").style.display =
+page==="arrest" ? "block" : "none"
+}
+
+/* CITIZEN */
+let citizens = JSON.parse(localStorage.getItem("citizens")) || []
+
+function saveCitizens(){
+localStorage.setItem("citizens", JSON.stringify(citizens))
+renderCitizens()
+}
+
+function renderCitizens(){
+let table=document.getElementById("citizenTable")
+table.innerHTML=""
+citizens.forEach((c,i)=>{
+table.innerHTML += `
+<tr>
+<td>${c.name}</td>
+<td>${c.age}</td>
+<td>${c.status}</td>
+<td>
+<button onclick="editCitizen(${i})">Edit</button>
+<button onclick="deleteCitizen(${i})">Delete</button>
+</td>
+</tr>`
+})
+}
+
+function addCitizen(){
+let name=document.getElementById("citizenName").value
+let age=document.getElementById("citizenAge").value
+let status=document.getElementById("citizenStatus").value
+citizens.push({name,age,status})
+saveCitizens()
+}
+
+function editCitizen(i){
+let name=prompt("Edit Name", citizens[i].name)
+let age=prompt("Edit Age", citizens[i].age)
+let status=prompt("Edit Status", citizens[i].status)
+citizens[i]={name,age,status}
+saveCitizens()
+}
+
+function deleteCitizen(i){
+citizens.splice(i,1)
+saveCitizens()
+}
+
+function searchCitizen(){
+let input=document.getElementById("citizenSearch").value.toLowerCase()
+let table=document.getElementById("citizenTable")
+table.innerHTML=""
+citizens.forEach((c,i)=>{
+if(c.name.toLowerCase().includes(input)){
+table.innerHTML+=`
+<tr>
+<td>${c.name}</td>
+<td>${c.age}</td>
+<td>${c.status}</td>
+<td>
+<button onclick="editCitizen(${i})">Edit</button>
+<button onclick="deleteCitizen(${i})">Delete</button>
+</td>
+</tr>`
+}
+})
+}
+
+/* ARREST */
+let totalJail=0
+let totalFine=0
+let arrests = JSON.parse(localStorage.getItem("arrests")) || []
+
+function saveArrests(){
+localStorage.setItem("arrests", JSON.stringify(arrests))
+renderArrests()
+}
+
+function renderArrests(){
+let table=document.getElementById("arrestTable")
+table.innerHTML=""
+arrests.forEach((a,i)=>{
+table.innerHTML+=`
+<tr>
+<td>${a.suspect}</td>
+<td>${a.officer}</td>
+<td>${a.jail} Months</td>
+<td>$${a.fine}</td>
+<td>
+<button onclick="editArrest(${i})">Edit</button>
+<button onclick="deleteArrest(${i})">Delete</button>
+</td>
+</tr>`
+})
+}
+
+function editArrest(i){
+let suspect=prompt("Edit Suspect", arrests[i].suspect)
+let officer=prompt("Edit Officer", arrests[i].officer)
+let jail=prompt("Edit Jail", arrests[i].jail)
+let fine=prompt("Edit Fine", arrests[i].fine)
+arrests[i]={suspect,officer,jail,fine}
+saveArrests()
+}
+
+function deleteArrest(i){
+arrests.splice(i,1)
+saveArrests()
+}
+
+function previewPhoto(){
+let file=document.getElementById("photo").files[0]
+let reader=new FileReader()
+reader.onload=function(e){
+document.getElementById("preview").src=e.target.result
+}
+reader.readAsDataURL(file)
+}
+
+function addCrime(){
+let data=document.getElementById("crime").value.split(",")
+let jail=parseInt(data[0])
+let fine=parseInt(data[1])
+let name=data[2]
+if(jail==0)return
+let table=document.getElementById("crimeTable")
+let row=table.insertRow()
+row.insertCell(0).innerText=name
+row.insertCell(1).innerText=jail+" Months"
+row.insertCell(2).innerText="$"+fine
+let action=row.insertCell(3)
+let btn=document.createElement("button")
+btn.innerText="Delete"
+btn.onclick=function(){
+totalJail-=jail
+totalFine-=fine
+document.getElementById("jail").innerText=totalJail
+document.getElementById("fine").innerText=totalFine
+row.remove()
+}
+action.appendChild(btn)
+totalJail+=jail
+totalFine+=fine
+document.getElementById("jail").innerText=totalJail
+document.getElementById("fine").innerText=totalFine
+}
+
+function generateReport(){
+let officer=document.getElementById("officer").value
+let badge=document.getElementById("badge").value
+let suspect=document.getElementById("suspect").value
+
+let report=`
+===== MDT ARREST REPORT =====
+Officer : ${officer}
+Badge   : ${badge}
+Suspect : ${suspect}
+Total Jail Time : ${totalJail} Months
+Total Fine : $${totalFine}
+Status : Processed
+`
+
+document.getElementById("report").innerText=report
+
+arrests.push({officer,badge,suspect,jail:totalJail,fine:totalFine})
+saveArrests()
+}
+
+renderCitizens()
+renderArrests()
+
+</script>
+
+<!-- FIREBASE -->
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+
+<script>
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBY23yr52f7fFZT4PUd0G9jMd0qdphsCWk",
+  authDomain: "namelesspolice-d1fe2.firebaseapp.com",
+  databaseURL: "https://namelesspolice-d1fe2-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "namelesspolice-d1fe2",
+  storageBucket: "namelesspolice-d1fe2.firebasestorage.app",
+  messagingSenderId: "192477259846",
+  appId: "1:192477259846:web:c816d8049b83ddb05c8247"
+};
+
+firebase.initializeApp(firebaseConfig);
+const db = firebase.database();
+
+/* SYNC */
+const oldSaveCitizens = saveCitizens;
+saveCitizens = function(){
+  oldSaveCitizens();
+  db.ref("citizens").set(citizens);
+};
+
+db.ref("citizens").on("value",(snap)=>{
+if(snap.exists()){
+citizens=snap.val();
+renderCitizens();
+}
+});
+
+const oldSaveArrests = saveArrests;
+saveArrests = function(){
+  oldSaveArrests();
+  db.ref("arrests").set(arrests);
+};
+
+db.ref("arrests").on("value",(snap)=>{
+if(snap.exists()){
+arrests=snap.val();
+renderArrests();
+}
+});
+
+</script>
+
+</body>
+</html>
